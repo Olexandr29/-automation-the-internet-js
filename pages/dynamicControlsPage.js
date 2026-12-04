@@ -1,6 +1,5 @@
 const BasePage = require('../pages/basePage');
 const { By, until, Key } = require('selenium-webdriver');
-const DynamicControlsData = require('../testData/dynamicControlsData');
 const Reporter = require("../utils/reporter");
 const FooterComponent = require("../pages/components/footerComponent");
 
@@ -33,37 +32,24 @@ class DynamicControlsPage extends BasePage {
         }
 }
 
-    async isHeaderDisplayed() {
-        return (
-        await this.isElementDisplayed(this.locators.header) && 
-        (await this.getText(this.locators.header) === DynamicControlsData.HEADER)
-        ); 
+    async isHeaderDisplayed(expectedResult) {
+        return await this.isCorrectElementDisplayed(this.locators.header, expectedResult);
     }
     
-    async isParagraphDisplayed() {
-        return (
-            await this.isElementDisplayed(this.locators.paragraph) &&
-            (await this.getText(this.locators.paragraph) === DynamicControlsData.PARAGRAPH)
-        );
+    async isParagraphDisplayed(expectedResult) {
+        return await this.isCorrectElementDisplayed(this.locators.paragraph, expectedResult);
     }
 
-    async isCheckboxSectionSubheaderDisplayed() {
-        return (
-            await this.isElementDisplayed(this.locators.checkboxSectionSubheader) &&
-            (await this.getText(this.locators.checkboxSectionSubheader) === DynamicControlsData.SUBHEADER_OF_CHECKBOX_SECTION)
-        );
+    async isCheckboxSectionSubheaderDisplayed(expectedResult) {
+        return await this.isCorrectElementDisplayed(this.locators.checkboxSectionSubheader, expectedResult);
     }
 
     async waitUntilCheckboxisEnabled() {
         return await this.waitUntilElementIsEnabled(this.locators.checkboxForClick)
     }
 
-    async isChecboxDisplayed() {
-        return (
-            await this.isElementDisplayed(this.locators.checkboxContainer) 
-            &&
-            (await this.getCheckboxText() === DynamicControlsData.CHECKBOX_TITLE)
-        )
+    async isChecboxDisplayed(expectedResult) {
+        return await this.isCorrectElementDisplayed(this.locators.checkboxContainer, expectedResult);
     }
 
     async getCheckboxText() {
@@ -78,11 +64,8 @@ class DynamicControlsPage extends BasePage {
         return await this.click(this.locators.checkboxForClick, `Click on the Checkbox`);
     }
 
-    async isRemoveButotnDisplayed() {
-        return (
-            await this.isElementDisplayed(this.locators.buttonInCheckboxSection) &&
-            (await this.getText(this.locators.buttonInCheckboxSection) === DynamicControlsData.REMOVE_BTN_TITLE)
-        )
+    async isRemoveButotnDisplayed(expectedResult) {
+        return await this.isCorrectElementDisplayed(this.locators.buttonInCheckboxSection, expectedResult);
     }
 
     async clickOnRemoveBtn() {
@@ -93,48 +76,40 @@ class DynamicControlsPage extends BasePage {
         return await this.click(this.locators.addBtn, `Click on the Add button`);
     }
     
-    async isInputSubheaderDisplayed() {
-        return (
-            await this.isElementDisplayed(this.locators.inputSectionSubheader) &&
-            (await this.getText(this.locators.inputSectionSubheader) === DynamicControlsData.SUBHEADER_OF_INPUT_SECTION)
-        )
+    async isInputSubheaderDisplayed(expectedResult) {
+        return await this.isCorrectElementDisplayed(this.locators.inputSectionSubheader, expectedResult);
     }
 
     async isInputFieldDisplayed() {
         return await this.isElementDisplayed(this.locators.inputField)
     }
 
-    async isEnableButtonDisplayed() {
-        return (
-            await this.isElementDisplayed(this.locators.buttonInInputSection) &&
-            (await this.getText(this.locators.buttonInInputSection) === DynamicControlsData.ENABLE_BTN_TITLE)
-        )
+    async isEnableButtonDisplayed(expectedResult) {
+        return await this.isCorrectElementDisplayed(this.locators.buttonInInputSection, expectedResult);
     } 
 
     async getWaitText() {
         return await this.getText(this.locators.waitTxt)
     }
 
-    async isWaitTxtDisplayed() {
-        return (
-            await this.isElementDisplayed(this.locators.waitTxt) && 
-            (await this.getWaitText() === DynamicControlsData.WAIT_TEXT)
-        )
+    async isWaitTxtDisplayed(expectedResult) {
+        return await this.isElementDisplayed(this.locators.waitTxt) &&
+                    (await this.getWaitText() === expectedResult)
     }
 
     async isProgressBarDisplayed() {
-        return await this.isElementDisplayed(this.locators.progressBar)
+        return await this.isElementDisplayed(this.locators.progressBar);
     }
 
-    async isWaitTextAndProgressBarDisplayed(){
+    async isWaitTextAndProgressBarDisplayed(expectedResult){
         return (
-            await this.isWaitTxtDisplayed() &&
+            await this.isWaitTxtDisplayed(expectedResult) &&
             await this.isProgressBarDisplayed()
-        )
+        );
     }
 
     async waitUntilCheckboxAbsent() {
-        return await this.waitUntilElementAbsent(this.locators.checkbox)
+        return await this.waitUntilElementAbsent(this.locators.checkbox);
     }
 
     async isCheckboxAbsentOrHidden() {
@@ -144,44 +119,38 @@ class DynamicControlsPage extends BasePage {
     }
 
     async getBtnTxtInCheckboxSection() {
-        return await this.getText(this.locators.buttonInCheckboxSection)
+        return await this.getText(this.locators.buttonInCheckboxSection);
     }
 
-    async isBtnTxtChangedFromRemoveToAdd() {
-        return await this.getBtnTxtInCheckboxSection() !== DynamicControlsData.REMOVE_BTN_TITLE &&
-        await this.getBtnTxtInCheckboxSection() === DynamicControlsData.ADD_BTN_TITLE
+    async isBtnTxtChangedFromRemoveToAdd(expectedButtonTitle) {
+        return await this.getBtnTxtInCheckboxSection() === expectedButtonTitle;
     }
 
     async getMsgAfterRemove() {
-        return await this.getText(this.locators.messageInCheckboxSection) 
+        return await this.getText(this.locators.messageInCheckboxSection) ;
 
     }
-    async isMsgAfterRemoveDisplayed() {
-        return await this.isElementDisplayed(this.locators.messageInCheckboxSection) &&
-        await this.getMsgAfterRemove() === DynamicControlsData.MESSAGE_AFTER_REMOVE
+    async isMsgAfterRemoveDisplayed(expectedMsg) {
+        return await this.isCorrectElementDisplayed(this.locators.messageInCheckboxSection, expectedMsg);
     }
     
-    async isBtnTxtChangedFromAddToRemove() {
-        return await this.getBtnTxtInCheckboxSection() !== DynamicControlsData.ADD_BTN_TITLE &&
-        await this.getBtnTxtInCheckboxSection() === DynamicControlsData.REMOVE_BTN_TITLE
+    async isBtnTxtChangedFromAddToRemove(expectedButtonTitle) {
+        return await this.getBtnTxtInCheckboxSection() === expectedButtonTitle;
     }
 
     async getMsgAfterAdd() {
-        return await this.getText(this.locators.messageInCheckboxSection) 
-
+        return await this.getText(this.locators.messageInCheckboxSection) ;
     }
-    async isMsgAfterAddDisplayed() {
-        return await this.isElementDisplayed(this.locators.messageInCheckboxSection) &&
-        await this.getMsgAfterAdd() === DynamicControlsData.MESSAGE_AFTER_ADD
+    async isMsgAfterAddDisplayed(expectedMsg) {
+        return await this.isCorrectElementDisplayed(this.locators.messageInCheckboxSection, expectedMsg);
     }
 
     async getTxtFromRemovedCheckbox() {
-        return await this.getText(this.locators.txtFromRemovedCheckbox)
+        return await this.getText(this.locators.txtFromRemovedCheckbox);
     }
 
-    async isCorrectTxtDisplayedAfterRemoveCheckbox() {
-        return await this.isElementDisplayed(this.locators.txtFromRemovedCheckbox) &&
-        (await this.getTxtFromRemovedCheckbox() === DynamicControlsData.CHECKBOX_TITLE)
+    async isCorrectTxtDisplayedAfterRemoveCheckbox(expectedText) {
+        return await this.isCorrectElementDisplayed(this.locators.txtFromRemovedCheckbox, expectedText);
     }
 
     async getAmountOfDisplayedTxtFromChekbox() {
@@ -206,18 +175,16 @@ class DynamicControlsPage extends BasePage {
         return await this.getText(this.locators.buttonInInputSection)
     }
 
-    async isBtnTxtChangedFromEnableToDisable() {
-        return await this.getBtnTxtInInputSection() !== DynamicControlsData.ENABLE_BTN_TITLE &&
-        await this.getBtnTxtInInputSection() === DynamicControlsData.DISABLE_BTN_TITLE
+    async isBtnTxtChangedFromEnableToDisable(expectedBtnTitle) {
+        return await this.getBtnTxtInInputSection() === expectedBtnTitle;
     }
 
     async getMsgAfterEnable() {
         return await this.getText(this.locators.messageInInputSection) 
     }
 
-    async isMsgAfterEnableDisplayed() {
-        return await this.isElementDisplayed(this.locators.messageInInputSection) &&
-        await this.getMsgAfterEnable() === DynamicControlsData.MESSAGE_AFTER_ENABLE
+    async isMsgAfterEnableDisplayed(expectedMsg) {
+        return await this.isCorrectElementDisplayed(this.locators.messageInInputSection, expectedMsg); 
     }
 
     async enterValueIntoInputField(value) {
@@ -225,27 +192,25 @@ class DynamicControlsPage extends BasePage {
     }
 
     async getEnteredTextFromInputField() {
-        return await this.getAttributeValue(this.locators.inputField)
+        return await this.getAttributeValue(this.locators.inputField);
     }
 
     async clickOnDisableBtn() {
         return await this.click(this.locators.disableBtn, `Click on the Disable button`);
     }
 
-     async isBtnTxtChangedFromDisableToEnable() {
+     async isBtnTxtChangedFromDisableToEnable(expectedTxt) {
         const button = await this.find(this.locators.buttonInInputSection);
-        await this.wait(until.elementTextIs(button, DynamicControlsData.ENABLE_BTN_TITLE));
-        return await this.getBtnTxtInInputSection() === DynamicControlsData.ENABLE_BTN_TITLE &&
-        await this.getBtnTxtInInputSection() !== DynamicControlsData.DISABLE_BTN_TITLE
+        await this.wait(until.elementTextIs(button, expectedTxt));
+        return await this.getBtnTxtInInputSection() === expectedTxt;
     }
 
     async getMsgAfterDisable() {
-        return await this.getText(this.locators.messageInInputSection) 
+        return await this.getText(this.locators.messageInInputSection); 
     }
 
-     async isMsgAfterDisableDisplayed() {
-        return await this.isElementDisplayed(this.locators.messageInInputSection) &&
-        await this.getMsgAfterDisable() === DynamicControlsData.MESSAGE_AFTER_DISABLE
+     async isMsgAfterDisableDisplayed(expectedMsg) {
+        return await this.isCorrectElementDisplayed(this.locators.messageInInputSection, expectedMsg);
     }
 
     async waitUntilInputDisabled() {
