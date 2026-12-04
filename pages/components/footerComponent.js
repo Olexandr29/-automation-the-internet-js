@@ -1,6 +1,5 @@
 const {By} = require('selenium-webdriver');
 const BasePage = require("../basePage");
-const FooterData = require("../../testData/footerData");
 const Reporter = require("../../utils/reporter");
 
 class FooterComponent extends BasePage {
@@ -14,29 +13,29 @@ class FooterComponent extends BasePage {
         }
     }
 
-  async isFooterDisplayed() {
+  async isFooterDisplayed(expectedText) {
         return await Reporter.step(`Observe is the footer visible`, async () => {
         return (
             await this.isElementDisplayed(this.locators.footer) &&
-            (await this.getText(this.locators.footer) === FooterData.FOOTER)
+            (await this.getText(this.locators.footer) === expectedText)
         )
     });
     }
 
-    async isSeleniumLinkDisplayed() {
-        return await Reporter.step(`Observe is the '${FooterData.SELENIUM_TEXT}' link visible`, async () => {
+    async isSeleniumLinkDisplayed(expectedLink) {
+        return await Reporter.step(`Observe is the SELENIUM link visible`, async () => {
         return (
             await this.isElementDisplayed(this.locators.seleniumLink) &&
-            (await this.getText(this.locators.seleniumLink) === FooterData.SELENIUM_TEXT)
+            (await this.getText(this.locators.seleniumLink) === expectedLink)
         )
     });
     }
 
-    async isSauceLabsLinkDisplayed() {
-        return await Reporter.step(`Observe is the '${FooterData.SAUCE_LABS_TEXT}' link visible`, async () => {
+    async isSauceLabsLinkDisplayed(expectedLink) {
+        return await Reporter.step(`Observe is the SAUCE_LABS link visible`, async () => {
         return (
             await this.isElementDisplayed(this.locators.sauceLabsLink) &&
-            (await this.getText(this.locators.sauceLabsLink) === FooterData.SAUCE_LABS_TEXT)
+            (await this.getText(this.locators.sauceLabsLink) === expectedLink)
         )
     });
     }
