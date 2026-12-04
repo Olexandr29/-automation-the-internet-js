@@ -144,6 +144,13 @@ class BasePage{
         });
     }
 
+     async isCorrectElementDisplayed(locator, expectedResult) {
+        return (
+        await this.isElementDisplayed(locator) && 
+        (await this.getText(locator) === expectedResult)
+        ); 
+    }
+
     
     
 

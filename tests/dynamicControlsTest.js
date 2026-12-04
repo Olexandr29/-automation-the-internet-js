@@ -5,7 +5,6 @@ const assert = require('assert');
 const DynamicControlsData = require('../testData/dynamicControlsData');
 const Reporter = require("../utils/reporter");
 const { allure } = require("allure-mocha/runtime");
-// const FooterData = require("../testData/footerData");
 const { verifyFooter } = require('../tests/helpers/footerAssertions');
 
 describe("[Regression] Dynamic Controls test suite", function() {
@@ -28,62 +27,62 @@ afterEach(async function(){
 });
 
     async function verifyStateAfterRemove() {
-        assert.strictEqual(await dynamicControlsPage.isWaitTextAndProgressBarDisplayed(), true, `The text "${DynamicControlsData.WAIT_TEXT}" or progress bar are not displayed`);
+        assert.strictEqual(await dynamicControlsPage.isWaitTextAndProgressBarDisplayed(DynamicControlsData.WAIT_TEXT), true, `The text "${DynamicControlsData.WAIT_TEXT}" or progress bar are not displayed`);
         assert.strictEqual(await dynamicControlsPage.isCheckboxAbsentOrHidden(), true, "The checkbox is not removed and now displayed at the page");
-        assert.strictEqual(await dynamicControlsPage.isBtnTxtChangedFromRemoveToAdd(), true, `The button title is not changes from '${DynamicControlsData.REMOVE_BTN_TITLE}' to '${DynamicControlsData.ADD_BTN_TITLE}`);
-        assert.strictEqual(await dynamicControlsPage.isMsgAfterRemoveDisplayed(), true, `The message ${DynamicControlsData.MESSAGE_AFTER_REMOVE} is not displayed, but displayed - '${await dynamicControlsPage.getMsgAfterRemove()}'`);
+        assert.strictEqual(await dynamicControlsPage.isBtnTxtChangedFromRemoveToAdd(DynamicControlsData.ADD_BTN_TITLE), true, `The button title is not changes from '${DynamicControlsData.REMOVE_BTN_TITLE}' to '${DynamicControlsData.ADD_BTN_TITLE}`);
+        assert.strictEqual(await dynamicControlsPage.isMsgAfterRemoveDisplayed(DynamicControlsData.MESSAGE_AFTER_REMOVE), true, `The message ${DynamicControlsData.MESSAGE_AFTER_REMOVE} is not displayed, but displayed - '${await dynamicControlsPage.getMsgAfterRemove()}'`);
     }
 
     async function verifyStateAfterAdd() {
-        assert.strictEqual(await dynamicControlsPage.isWaitTextAndProgressBarDisplayed(), true, `The text '${DynamicControlsData.WAIT_TEXT}' and progress bar are not displayed`);
+        assert.strictEqual(await dynamicControlsPage.isWaitTextAndProgressBarDisplayed(DynamicControlsData.WAIT_TEXT), true, `The text '${DynamicControlsData.WAIT_TEXT}' and progress bar are not displayed`);
         await dynamicControlsPage.waitUntilCheckboxisEnabled();
-        assert.strictEqual(await dynamicControlsPage.isChecboxDisplayed(), true, "The checkbox is not displayed");
-        assert.strictEqual(await dynamicControlsPage.isBtnTxtChangedFromAddToRemove(), true, `The button title is not = '${DynamicControlsData.REMOVE_BTN_TITLE}' but = ${await dynamicControlsPage.getBtnTxtInCheckboxSection()}`)    
-        assert.strictEqual(await dynamicControlsPage.isMsgAfterAddDisplayed(), true, `The text "${DynamicControlsData.MESSAGE_AFTER_REMOVE}" is not changed to "${DynamicControlsData.MESSAGE_AFTER_ADD}"`);
+        assert.strictEqual(await dynamicControlsPage.isChecboxDisplayed(DynamicControlsData.CHECKBOX_TITLE), true, "The checkbox is not displayed");
+        assert.strictEqual(await dynamicControlsPage.isBtnTxtChangedFromAddToRemove(DynamicControlsData.REMOVE_BTN_TITLE), true, `The button title is not = '${DynamicControlsData.REMOVE_BTN_TITLE}' but = ${await dynamicControlsPage.getBtnTxtInCheckboxSection()}`)    
+        assert.strictEqual(await dynamicControlsPage.isMsgAfterAddDisplayed(DynamicControlsData.MESSAGE_AFTER_ADD), true, `The text "${DynamicControlsData.MESSAGE_AFTER_REMOVE}" is not changed to "${DynamicControlsData.MESSAGE_AFTER_ADD}"`);
     }
 
     async function verifyStateAfterEnable() {
-        assert.strictEqual(await dynamicControlsPage.isWaitTextAndProgressBarDisplayed(), true, `The text "${DynamicControlsData.WAIT_TEXT}" and progress bar are appeared`);
+        assert.strictEqual(await dynamicControlsPage.isWaitTextAndProgressBarDisplayed(DynamicControlsData.WAIT_TEXT), true, `The text "${DynamicControlsData.WAIT_TEXT}" and progress bar are appeared`);
         await dynamicControlsPage.waitUntilInputIsEnabled();
         assert.strictEqual(await dynamicControlsPage.isInputFieldEnabled(), true, `The state of the input field should became enabled`);
-        assert.strictEqual(await dynamicControlsPage.isBtnTxtChangedFromEnableToDisable(), true, `The button title "${DynamicControlsData.ENABLE_BTN_TITLE}" should be changed to "${DynamicControlsData.DISABLE_BTN_TITLE}"`);
-        assert.strictEqual(await dynamicControlsPage.isMsgAfterEnableDisplayed(), true, `The text "${DynamicControlsData.MESSAGE_AFTER_ENABLE}" should appeared`);
+        assert.strictEqual(await dynamicControlsPage.isBtnTxtChangedFromEnableToDisable(DynamicControlsData.DISABLE_BTN_TITLE), true, `The button title "${DynamicControlsData.ENABLE_BTN_TITLE}" should be changed to "${DynamicControlsData.DISABLE_BTN_TITLE}"`);
+        assert.strictEqual(await dynamicControlsPage.isMsgAfterEnableDisplayed(DynamicControlsData.MESSAGE_AFTER_ENABLE), true, `The text "${DynamicControlsData.MESSAGE_AFTER_ENABLE}" should appeared`);
     }
 
     async function verifyStateAfterDisable() {
-        assert.strictEqual(await dynamicControlsPage.isWaitTextAndProgressBarDisplayed(), true, `The text "${DynamicControlsData.WAIT_TEXT}" and progress bar are appeared`);
+        assert.strictEqual(await dynamicControlsPage.isWaitTextAndProgressBarDisplayed(DynamicControlsData.WAIT_TEXT), true, `The text "${DynamicControlsData.WAIT_TEXT}" and progress bar are appeared`);
         await dynamicControlsPage.waitUntilInputDisabled();
         assert.strictEqual(await dynamicControlsPage.isInputFieldEnabled(), false, `The state of the input field should became disabled`);
-        assert.strictEqual(await dynamicControlsPage.isBtnTxtChangedFromDisableToEnable(), true, `The button title "${DynamicControlsData.DISABLE_BTN_TITLE}" should be changed to "${DynamicControlsData.ENABLE_BTN_TITLE}"`);
-        assert.strictEqual(await dynamicControlsPage.isMsgAfterDisableDisplayed(), true, `The text "${DynamicControlsData.MESSAGE_AFTER_DISABLE}" should appeared`);
+        assert.strictEqual(await dynamicControlsPage.isBtnTxtChangedFromDisableToEnable(DynamicControlsData.ENABLE_BTN_TITLE), true, `The button title "${DynamicControlsData.DISABLE_BTN_TITLE}" should be changed to "${DynamicControlsData.ENABLE_BTN_TITLE}"`);
+        assert.strictEqual(await dynamicControlsPage.isMsgAfterDisableDisplayed(DynamicControlsData.MESSAGE_AFTER_DISABLE), true, `The text "${DynamicControlsData.MESSAGE_AFTER_DISABLE}" should appeared`);
     }
 
 it("[Smoke] TC38 - Verify page content", async function() {
     assert.strictEqual(await driver.getCurrentUrl(), DynamicControlsData.URL);
     assert.strictEqual(await dynamicControlsPage.isSpecificPageLoaded(), true, "The page is not completely loaded");
     await Reporter.step(`Observe the header visibility`, async () => {
-    assert.strictEqual(await dynamicControlsPage.isHeaderDisplayed(), true, `The page header '${DynamicControlsData.HEADER}' is not displayed`);
+    assert.strictEqual(await dynamicControlsPage.isHeaderDisplayed(DynamicControlsData.HEADER), true, `The page header '${DynamicControlsData.HEADER}' is not displayed`);
     });
     await Reporter.step(`Observe the paragraph visibility`, async () => {
-    assert.strictEqual(await dynamicControlsPage.isParagraphDisplayed(), true, "The content of the paragraph is not correct");
+    assert.strictEqual(await dynamicControlsPage.isParagraphDisplayed(DynamicControlsData.PARAGRAPH), true, "The content of the paragraph is not correct");
     });
     await Reporter.step(`Observe the checkbox section visibility`, async () => {
-    assert.strictEqual(await dynamicControlsPage.isCheckboxSectionSubheaderDisplayed(), true, `The subheader of checkbox section with text '${DynamicControlsData.SUBHEADER_OF_CHECKBOX_SECTION}' is not displayed`);
+    assert.strictEqual(await dynamicControlsPage.isCheckboxSectionSubheaderDisplayed(DynamicControlsData.SUBHEADER_OF_CHECKBOX_SECTION), true, `The subheader of checkbox section with text '${DynamicControlsData.SUBHEADER_OF_CHECKBOX_SECTION}' is not displayed`);
     });
     await Reporter.step(`Observe visibility of the checkbox with the text "${DynamicControlsData.CHECKBOX_TITLE}"`, async () => {
-    assert.strictEqual(await dynamicControlsPage.isChecboxDisplayed(), true, `The checkbox title is not the '${DynamicControlsData.CHECKBOX_TITLE}'`)
+    assert.strictEqual(await dynamicControlsPage.isChecboxDisplayed(DynamicControlsData.CHECKBOX_TITLE), true, `The checkbox title is not the '${DynamicControlsData.CHECKBOX_TITLE}'`)
     });
     await Reporter.step(`Observe the "${DynamicControlsData.REMOVE_BTN_TITLE}" button visibility`, async () => {
-    assert.strictEqual(await dynamicControlsPage.isRemoveButotnDisplayed(), true, `The button '${DynamicControlsData.REMOVE_BTN_TITLE}' is not displayed`);
+    assert.strictEqual(await dynamicControlsPage.isRemoveButotnDisplayed(DynamicControlsData.REMOVE_BTN_TITLE), true, `The button '${DynamicControlsData.REMOVE_BTN_TITLE}' is not displayed`);
     });
     await Reporter.step(`Observe the second subheader "${DynamicControlsData.SUBHEADER_OF_INPUT_SECTION}" visibility`, async () => {
-    assert.strictEqual(await dynamicControlsPage.isInputSubheaderDisplayed(), true, `The subheader of input section with text '${DynamicControlsData.SUBHEADER_OF_CHECKBOX_SECTION}' is not displayed`);
+    assert.strictEqual(await dynamicControlsPage.isInputSubheaderDisplayed(DynamicControlsData.SUBHEADER_OF_INPUT_SECTION), true, `The subheader of input section with text '${DynamicControlsData.SUBHEADER_OF_CHECKBOX_SECTION}' is not displayed`);
     });
     await Reporter.step(`Observe the input field visibility`, async () => {
     assert.strictEqual(await dynamicControlsPage.isInputFieldDisplayed(), true, "The input field is not displayed");
     });
     await Reporter.step(`Observe the "${DynamicControlsData.ENABLE_BTN_TITLE}" button visibility`, async () => {
-    assert.strictEqual(await dynamicControlsPage.isEnableButtonDisplayed(), true, `The '${DynamicControlsData.ENABLE_BTN_TITLE}' button is not displayed`);
+    assert.strictEqual(await dynamicControlsPage.isEnableButtonDisplayed(DynamicControlsData.ENABLE_BTN_TITLE), true, `The '${DynamicControlsData.ENABLE_BTN_TITLE}' button is not displayed`);
     });
     await verifyFooter(dynamicControlsPage.footer);
 });
@@ -128,7 +127,7 @@ it("[Smoke] TC41 - Remove and add checked checkbox", async function() {
     assert.strictEqual(await dynamicControlsPage.isCheckboxChecked(), true, "The checkbox is not became checked");
     await dynamicControlsPage.clickOnRemoveBtn();
     await verifyStateAfterRemove();
-    assert.strictEqual(await dynamicControlsPage.isCorrectTxtDisplayedAfterRemoveCheckbox(), true, 
+    assert.strictEqual(await dynamicControlsPage.isCorrectTxtDisplayedAfterRemoveCheckbox(DynamicControlsData.CHECKBOX_TITLE), true, 
     ` Just text "${DynamicControlsData.CHECKBOX_TITLE}" should be displayed after removing checkbox`);
 
     await dynamicControlsPage.clickOnAddBtn();
@@ -169,9 +168,9 @@ it("TC43 - Verify checkbox section state after refresh", async function() {
 
     await dynamicControlsPage.refreshPage()
 
-    assert.strictEqual(await dynamicControlsPage.isChecboxDisplayed(), true, "The Checkbox shold be displayed after refresh the page");
+    assert.strictEqual(await dynamicControlsPage.isChecboxDisplayed(DynamicControlsData.CHECKBOX_TITLE), true, "The Checkbox shold be displayed after refresh the page");
     assert.strictEqual(await dynamicControlsPage.isCheckboxChecked(), DynamicControlsData.CHECKBOX_INITIAL_STATE, "The initial state of the checkbox = unchecked should be displayed");
-    assert.strictEqual(await dynamicControlsPage.isRemoveButotnDisplayed(), true, `The button title "${DynamicControlsData.REMOVE_BTN_TITLE}" should be displayed`);
+    assert.strictEqual(await dynamicControlsPage.isRemoveButotnDisplayed(DynamicControlsData.REMOVE_BTN_TITLE), true, `The button title "${DynamicControlsData.REMOVE_BTN_TITLE}" should be displayed`);
 
     await dynamicControlsPage.clickOnCheckbox();
     assert.strictEqual(await dynamicControlsPage.isCheckboxChecked(), true, `The checkbox state should became cheked`);
@@ -185,9 +184,9 @@ it("TC43 - Verify checkbox section state after refresh", async function() {
 
     await dynamicControlsPage.refreshPage();
 
-    assert.strictEqual(await dynamicControlsPage.isChecboxDisplayed(), true, "The Checkbox shold be displayed after refresh the page");
+    assert.strictEqual(await dynamicControlsPage.isChecboxDisplayed(DynamicControlsData.CHECKBOX_TITLE), true, "The Checkbox shold be displayed after refresh the page");
     assert.strictEqual(await dynamicControlsPage.isCheckboxChecked(), DynamicControlsData.CHECKBOX_INITIAL_STATE, "The initial state of the checkbox = unchecked should be displayed");
-    assert.strictEqual(await dynamicControlsPage.isRemoveButotnDisplayed(), true, `The button title "${DynamicControlsData.REMOVE_BTN_TITLE}" should be displayed`);
+    assert.strictEqual(await dynamicControlsPage.isRemoveButotnDisplayed(DynamicControlsData.REMOVE_BTN_TITLE), true, `The button title "${DynamicControlsData.REMOVE_BTN_TITLE}" should be displayed`);
 });
 
 it("TC44 - Verify Iput field section state after refresh", async function() {
@@ -197,7 +196,7 @@ it("TC44 - Verify Iput field section state after refresh", async function() {
     await dynamicControlsPage.refreshPage();
 
     assert.strictEqual(await dynamicControlsPage.isInputFieldEnabled(), false, `The state of the input field should be disabled`);
-    assert.strictEqual(await dynamicControlsPage.isEnableButtonDisplayed(), true, `The button title ${DynamicControlsData.ENABLE_BTN_TITLE}" should be displayed`);
+    assert.strictEqual(await dynamicControlsPage.isEnableButtonDisplayed(DynamicControlsData.ENABLE_BTN_TITLE), true, `The button title ${DynamicControlsData.ENABLE_BTN_TITLE}" should be displayed`);
 
     await dynamicControlsPage.clickOnEnableBtn();
     await verifyStateAfterEnable();
@@ -210,7 +209,7 @@ it("TC44 - Verify Iput field section state after refresh", async function() {
     await dynamicControlsPage.refreshPage();
 
     assert.strictEqual(await dynamicControlsPage.isInputFieldEnabled(), false, `The state of the input field should be disabled`);
-    assert.strictEqual(await dynamicControlsPage.isEnableButtonDisplayed(), true, `The button title "${DynamicControlsData.ENABLE_BTN_TITLE}" should be displayed`);
+    assert.strictEqual(await dynamicControlsPage.isEnableButtonDisplayed(DynamicControlsData.ENABLE_BTN_TITLE), true, `The button title "${DynamicControlsData.ENABLE_BTN_TITLE}" should be displayed`);
 });
 
 it("TC45 - Navigate, select and change checkbox section state using keyboard", async function() {
